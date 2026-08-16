@@ -1,0 +1,1212 @@
+/* =====================================================
+   PANDEY MONEY GUIDE
+   DARK FINANCE / GANGSTER STYLE
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050807;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   NAVIGATION BAR
+   ===================================================== */
+
+.navbar {
+
+    height: 76px;
+
+    background: #071b12;
+
+    border-bottom: 1px solid #159447;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+
+}
+
+
+/* BRAND */
+
+.logo {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 27px;
+
+    font-weight: bold;
+
+    color: #ffffff;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+}
+
+.nav-links a {
+
+    color: #d9f3ff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.25s;
+
+}
+
+.nav-links a:hover {
+
+    color: #38e889;
+
+    text-shadow: 0 0 10px rgba(56, 232, 137, 0.6);
+
+}
+
+
+/* =====================================================
+   HERO SECTION
+   ===================================================== */
+
+.hero {
+
+    min-height: 650px;
+
+    background:
+
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(17, 126, 76, 0.18),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(80, 180, 230, 0.08),
+            transparent 30%
+        ),
+
+        #050807;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 100px 7%;
+
+    border-bottom: 1px solid #10241b;
+
+}
+
+
+.hero-content {
+
+    max-width: 850px;
+
+}
+
+
+.eyebrow {
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    color: #35df87;
+
+    margin-bottom: 18px;
+
+}
+
+
+.hero h1 {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 66px;
+
+    line-height: 1.02;
+
+    margin: 0 0 28px;
+
+    color: #ffffff;
+
+}
+
+
+.hero-text {
+
+    font-size: 19px;
+
+    line-height: 1.7;
+
+    color: #b9c9d0;
+
+    max-width: 720px;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 38px;
+
+}
+
+
+.primary-button {
+
+    display: inline-block;
+
+    padding: 14px 26px;
+
+    border-radius: 5px;
+
+    background: #159447;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    border: 1px solid #22c968;
+
+    transition: 0.25s;
+
+}
+
+
+.primary-button:hover {
+
+    background: #20b95c;
+
+    box-shadow:
+        0 0 15px rgba(32, 201, 92, 0.45);
+
+    transform: translateY(-2px);
+
+}
+
+
+.secondary-button {
+
+    display: inline-block;
+
+    padding: 14px 26px;
+
+    border-radius: 5px;
+
+    border: 1px solid #4ca9d1;
+
+    color: #bfeaff;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.25s;
+
+}
+
+
+.secondary-button:hover {
+
+    background: rgba(76, 169, 209, 0.12);
+
+    box-shadow:
+        0 0 15px rgba(76, 169, 209, 0.25);
+
+}
+
+
+/* =====================================================
+   SECTIONS
+   ===================================================== */
+
+.section {
+
+    padding: 90px 7%;
+
+    background: #070b0a;
+
+}
+
+
+.section:nth-of-type(even) {
+
+    background: #050708;
+
+}
+
+
+.section-heading {
+
+    max-width: 720px;
+
+    margin-bottom: 50px;
+
+}
+
+
+.section-heading h2 {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 42px;
+
+    margin: 5px 0 16px;
+
+    color: #ffffff;
+
+}
+
+
+.section-heading p:not(.eyebrow) {
+
+    color: #9fb0b8;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   CARDS
+   ===================================================== */
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+
+}
+
+
+.feature-card {
+
+    background: #0b1110;
+
+    padding: 32px;
+
+    border-radius: 8px;
+
+    border: 1px solid #173026;
+
+    transition: 0.3s;
+
+}
+
+
+.feature-card:hover {
+
+    border-color: #159447;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(21, 148, 71, 0.08);
+
+}
+
+
+.feature-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 6px;
+
+    background: #0d2b1d;
+
+    border: 1px solid #176d40;
+
+    color: #38e889;
+
+    font-weight: bold;
+
+    font-size: 20px;
+
+}
+
+
+.feature-card h3 {
+
+    color: #ffffff;
+
+    margin-top: 23px;
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 23px;
+
+}
+
+
+.feature-card p {
+
+    color: #9baeb5;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   INVESTMENT PLANNER
+   ===================================================== */
+
+.planner-section {
+
+    background: #06100b;
+
+    border-top: 1px solid #10271c;
+
+    border-bottom: 1px solid #10271c;
+
+}
+
+
+.planner-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+
+}
+
+
+.planner-card {
+
+    background: #0a120f;
+
+    padding: 32px;
+
+    border-radius: 8px;
+
+    border: 1px solid #193b2a;
+
+    transition: 0.3s;
+
+}
+
+
+.planner-card:hover {
+
+    border-color: #35df87;
+
+    transform: translateY(-5px);
+
+}
+
+
+.planner-card h3 {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 23px;
+
+}
+
+
+.planner-card p {
+
+    color: #9baeb5;
+
+    line-height: 1.7;
+
+}
+
+
+.planner-card button {
+
+    margin-top: 15px;
+
+    padding: 10px 18px;
+
+    border: 1px solid #315064;
+
+    border-radius: 4px;
+
+    background: #0a151b;
+
+    color: #9bdcff;
+
+}
+
+
+/* =====================================================
+   ANALYSIS CARDS
+   ===================================================== */
+
+.analysis-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 24px;
+
+}
+
+
+.analysis-card {
+
+    background: #0a0f0e;
+
+    padding: 32px;
+
+    border-radius: 8px;
+
+    border-left: 3px solid #159447;
+
+    border-top: 1px solid #17241f;
+
+    border-right: 1px solid #17241f;
+
+    border-bottom: 1px solid #17241f;
+
+    transition: 0.3s;
+
+}
+
+
+.analysis-card:hover {
+
+    background: #0d1512;
+
+    box-shadow:
+        0 0 20px rgba(21, 148, 71, 0.08);
+
+}
+
+
+.analysis-card h3 {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 24px;
+
+}
+
+
+.analysis-card p {
+
+    color: #9baeb5;
+
+    line-height: 1.7;
+
+}
+
+
+.analysis-card span {
+
+    color: #4ca9d1;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =====================================================
+   CALCULATOR BANNER
+   ===================================================== */
+
+.calculator-banner {
+
+    margin: 0 7% 90px;
+
+    padding: 50px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #071b12,
+            #071118
+        );
+
+    border-radius: 8px;
+
+    border: 1px solid #1a6842;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.5);
+
+}
+
+
+.calculator-banner h2 {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 34px;
+
+}
+
+
+.calculator-banner p:not(.eyebrow) {
+
+    color: #a9c0c9;
+
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+
+    background: #020403;
+
+    color: white;
+
+    padding: 55px 7%;
+
+    border-top: 1px solid #143323;
+
+}
+
+
+footer h3 {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 25px;
+
+}
+
+
+footer p {
+
+    color: #8799a1;
+
+}
+
+
+.disclaimer {
+
+    max-width: 850px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-top: 30px;
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 800px) {
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .hero {
+
+        padding: 80px 7%;
+
+    }
+
+    .hero h1 {
+
+        font-size: 45px;
+
+    }
+
+    .feature-grid,
+    .planner-grid,
+    .analysis-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .calculator-banner {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+
+    }
+
+}
+/* =====================================================
+   FINANCIAL HEALTH FORM
+   ===================================================== */
+
+.finance-form {
+
+    max-width: 700px;
+
+    background: #0a120f;
+
+    padding: 40px;
+
+    border: 1px solid #193b2a;
+
+    border-radius: 8px;
+
+}
+
+
+.form-group {
+
+    margin-bottom: 22px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #d9f3ff;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+}
+
+
+.form-group input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: #050807;
+
+    color: white;
+
+    border: 1px solid #315064;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    outline: none;
+
+}
+
+
+.form-group input:focus {
+
+    border-color: #35df87;
+
+    box-shadow:
+        0 0 10px rgba(53, 223, 135, 0.15);
+
+}
+
+
+.finance-form .primary-button {
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+/* =====================================================
+   FINANCIAL RESULT DASHBOARD
+   ===================================================== */
+
+.score-card {
+
+    max-width: 1000px;
+
+    margin-bottom: 30px;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #071b12,
+            #071118
+        );
+
+    border: 1px solid #1b7548;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.4);
+
+}
+
+
+.score-number {
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 58px;
+
+    font-weight: bold;
+
+    color: #35df87;
+
+}
+
+
+.score-number span {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 20px;
+
+    color: #82959e;
+
+}
+
+
+.health-status {
+
+    padding: 12px 22px;
+
+    border: 1px solid #35df87;
+
+    border-radius: 5px;
+
+    color: #35df87;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* RESULT CARDS */
+
+.result-grid {
+
+    max-width: 1000px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.result-card {
+
+    padding: 28px;
+
+    background: #0a120f;
+
+    border: 1px solid #193b2a;
+
+    border-radius: 8px;
+
+}
+
+
+.result-card:hover {
+
+    border-color: #35df87;
+
+}
+
+
+.result-label {
+
+    color: #4ca9d1;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+
+.result-card h3 {
+
+    margin: 12px 0;
+
+    font-family:
+        "Times New Roman",
+        Times,
+        serif;
+
+    font-size: 34px;
+
+    color: white;
+
+}
+
+
+.result-card p:not(.result-label) {
+
+    color: #82959e;
+
+    line-height: 1.5;
+
+}
+
+
+/* INVESTMENT OPPORTUNITY */
+
+.investment-opportunity {
+
+    max-width: 1000px;
+
+    margin-top: 30px;
+
+    padding: 38px;
+
+    background: #06150d;
+
+    border: 1px solid #176d40;
+
+    border-radius: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.investment-opportunity h2 {
+
+    font-family:
+        "Times New Roman",
+        Times,
+        serif;
+
+    font-size: 42px;
+
+    color: #35df87;
+
+    margin: 8px 0;
+
+}
+
+
+.investment-opportunity p:not(.eyebrow) {
+
+    color: #9baeb5;
+
+}
+
+
+/* SUMMARY */
+
+.summary-section {
+
+    max-width: 1000px;
+
+    margin-top: 70px;
+
+}
+
+
+.summary-section h2 {
+
+    font-family:
+        "Times New Roman",
+        Times,
+        serif;
+
+    font-size: 34px;
+
+}
+
+
+.summary-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.summary-grid div {
+
+    padding: 20px;
+
+    background: #0a0f0e;
+
+    border: 1px solid #17241f;
+
+    border-radius: 6px;
+
+}
+
+
+.summary-grid span {
+
+    display: block;
+
+    color: #82959e;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.summary-grid strong {
+
+    color: white;
+
+    font-size: 18px;
+
+}
+
+
+/* ACTIONS */
+
+.result-actions {
+
+    max-width: 1000px;
+
+    margin-top: 35px;
+
+    display: flex;
+
+    gap: 15px;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .score-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+
+    }
+
+    .result-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .summary-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .investment-opportunity {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+
+    }
+
+}
+/* =====================================================
+   CLICKABLE FINANCIAL HEALTH CARDS
+   ===================================================== */
+
+.clickable-card {
+
+    display: block;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    cursor: pointer;
+
+}
+
+
+.clickable-card h3 {
+
+    color: #ffffff;
+
+}
+
+
+.clickable-card p {
+
+    color: #9baeb5;
+
+}
+
+
+.card-link {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: #35df87;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+.clickable-card:hover .card-link {
+
+    color: #7ddcff;
+
+}/* =========================================
+   PORTFOLIO ANALYZER CHARTS
+   ========================================= */
+
+.chart-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        1fr
+    );
+
+    gap: 30px;
+
+    margin-top: 30px;
+
+}
+
+
+.chart-grid .calculator-card {
+
+    padding: 30px;
+
+}
+
+
+.chart-grid canvas {
+
+    max-height: 350px;
+
+}
+
+
+@media (max-width: 800px) {
+
+    .chart-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Wealth Simulator | Pandey Money Guide</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Pandey Money Guide
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/financial-health">
+                Financial Health
+            </a>
+
+            <a href="/investment-planner">
+                Investment Planner
+            </a>
+
+            <a href="/npv">
+                Calculators
+            </a>
+
+            <a href="/analysis">
+                Analysis
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- WEALTH SIMULATOR -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">
+                WEALTH SIMULATOR
+            </p>
+
+            <h1>
+                Simulate Your Future Wealth
+            </h1>
+
+            <p>
+                Enter your monthly investment, investment
+                period and expected annual return to estimate
+                how your wealth could grow over time.
+            </p>
+
+        </div>
+
+
+        <div class="calculator-card">
+
+            <form method="POST"
+                  action="/wealth-simulator">
+
+
+                <!-- MONTHLY INVESTMENT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Monthly Investment (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="monthly_investment"
+                        placeholder="10000"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- INVESTMENT PERIOD -->
+
+                <div class="form-group">
+
+                    <label>
+                        Investment Period (Years)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="years"
+                        placeholder="10"
+                        min="1"
+                        max="100"
+                        step="1"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EXPECTED RETURN -->
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Annual Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="annual_return"
+                        placeholder="12"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    Calculate Future Wealth
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT -->
+
+    {% if future_value is defined %}
+
+    <section class="section">
+
+        <div class="calculator-card">
+
+            <p class="eyebrow">
+                SIMULATION RESULT
+            </p>
+
+            <h2>
+                Your Wealth Projection
+            </h2>
+
+
+            <div class="analysis-grid">
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Total Invested
+                    </h3>
+
+                    <h2>
+                        ₹ {{ "{:,.2f}".format(total_invested) }}
+                    </h2>
+
+                </div>
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Estimated Future Value
+                    </h3>
+
+                    <h2>
+                        ₹ {{ "{:,.2f}".format(future_value) }}
+                    </h2>
+
+                </div>
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Estimated Profit
+                    </h3>
+
+                    <h2>
+                        ₹ {{ "{:,.2f}".format(profit) }}
+                    </h2>
+
+                </div>
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Expected Annual Return
+                    </h3>
+
+                    <h2>
+                        {{ "{:.2f}".format(annual_return) }}%
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+            <p style="margin-top: 25px;">
+
+                This is a mathematical projection based on
+                the assumed annual return. Actual investment
+                returns may be higher or lower.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>
+            Pandey Money Guide
+        </h3>
+
+        <p>
+            Personal finance and investment analysis platform.
+        </p>
+
+        <p class="disclaimer">
+
+            This simulator is for educational and analytical
+            purposes only. It does not constitute investment advice.
+            Investment returns are not guaranteed.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Financial Health | Pandey Money Guide</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Pandey Money Guide
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/financial-health">
+            Financial Health
+        </a>
+
+        <a href="/npv">
+            Calculators
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">
+            FINANCIAL HEALTH ANALYZER
+        </p>
+
+        <h2>
+            Understand Your Money
+        </h2>
+
+        <p>
+            Enter your monthly financial information
+            to calculate your financial health and
+            potential investable surplus.
+        </p>
+
+    </div>
+
+
+    <form method="POST"
+          action="/financial-health"
+          class="finance-form">
+
+
+        <div class="form-group">
+
+            <label>
+                Monthly Income (₹)
+            </label>
+
+            <input
+                type="number"
+                name="income"
+                placeholder="50000"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Monthly Expenses (₹)
+            </label>
+
+            <input
+                type="number"
+                name="expenses"
+                placeholder="25000"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Monthly EMI / Debt Payment (₹)
+            </label>
+
+            <input
+                type="number"
+                name="emi"
+                placeholder="5000"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Current Savings (₹)
+            </label>
+
+            <input
+                type="number"
+                name="savings"
+                placeholder="200000"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Emergency Fund (₹)
+            </label>
+
+            <input
+                type="number"
+                name="emergency_fund"
+                placeholder="150000"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Existing Monthly Investments (₹)
+            </label>
+
+            <input
+                type="number"
+                name="investments"
+                placeholder="5000"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="primary-button">
+
+            Analyze My Finances
+
+        </button>
+
+
+    </form>
+
+</section>
+
+
+<footer>
+
+    <h3>
+        Pandey Money Guide
+    </h3>
+
+    <p>
+        Personal finance and investment analysis platform.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

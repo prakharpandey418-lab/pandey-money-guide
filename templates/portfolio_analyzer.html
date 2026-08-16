@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Portfolio Analyzer | Pandey Money Guide</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Pandey Money Guide
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/financial-health">
+                Financial Health
+            </a>
+
+            <a href="/investment-planner">
+                Investment Planner
+            </a>
+
+            <a href="/npv">
+                Calculators
+            </a>
+
+            <a href="/analysis">
+                Analysis
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">
+                PORTFOLIO ANALYSIS
+            </p>
+
+            <h1>
+                Analyze Your Portfolio
+            </h1>
+
+            <p>
+                Enter your investments and expected returns
+                to understand portfolio allocation,
+                weighted return and diversification.
+            </p>
+
+        </div>
+
+
+        <!-- PORTFOLIO FORM -->
+
+        <div class="calculator-card">
+
+            <form method="POST"
+                  action="/portfolio-analyzer">
+
+
+                <!-- LARGE CAP -->
+
+                <div class="form-group">
+
+                    <label>
+                        Large Cap / Large Cap Fund (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="large_cap"
+                        placeholder="30000"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Large Cap Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="large_cap_return"
+                        placeholder="12"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FLEXI CAP -->
+
+                <div class="form-group">
+
+                    <label>
+                        Flexi Cap Fund (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="flexi_cap"
+                        placeholder="40000"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Flexi Cap Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="flexi_cap_return"
+                        placeholder="13"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MID CAP -->
+
+                <div class="form-group">
+
+                    <label>
+                        Mid Cap Fund (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="mid_cap"
+                        placeholder="10000"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Mid Cap Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="mid_cap_return"
+                        placeholder="14"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SMALL CAP -->
+
+                <div class="form-group">
+
+                    <label>
+                        Small Cap Fund (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="small_cap"
+                        placeholder="10000"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Small Cap Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="small_cap_return"
+                        placeholder="15"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- GOLD -->
+
+                <div class="form-group">
+
+                    <label>
+                        Gold ETF / Gold Investment (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="gold"
+                        placeholder="10000"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Gold Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="gold_return"
+                        placeholder="8"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DEBT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Debt / Fixed Income (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="debt"
+                        placeholder="0"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Expected Debt Return (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="debt_return"
+                        placeholder="7"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    Analyze My Portfolio
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    {% if total_portfolio is defined %}
+
+    <section class="section">
+
+        <div class="calculator-card">
+
+            <p class="eyebrow">
+                PORTFOLIO RESULT
+            </p>
+
+            <h2>
+                Your Portfolio Analysis
+            </h2>
+
+
+            <div class="analysis-grid">
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Total Portfolio
+                    </h3>
+
+                    <h2>
+                        ₹ {{ "{:,.2f}".format(total_portfolio) }}
+                    </h2>
+
+                </div>
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Expected Portfolio Return
+                    </h3>
+
+                    <h2>
+                        {{ "{:.2f}".format(weighted_return) }}%
+                    </h2>
+
+                </div>
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Highest Allocation
+                    </h3>
+
+                    <h2>
+                        {{ highest_asset }}
+                    </h2>
+
+                </div>
+
+
+                <div class="analysis-card">
+
+                    <h3>
+                        Diversification
+                    </h3>
+
+                    <h2>
+                        {{ diversification }}
+                    </h2>
+
+                </div>
+<!-- PORTFOLIO CHARTS -->
+
+<div class="chart-grid">
+
+    <div class="calculator-card">
+
+        <h3>Portfolio Allocation</h3>
+
+        <p>
+            Distribution of your portfolio across asset categories.
+        </p>
+
+        <canvas id="allocationChart"></canvas>
+
+    </div>
+
+
+    <div class="calculator-card">
+
+        <h3>Expected Return by Asset</h3>
+
+        <p>
+            Comparison of expected returns across assets.
+        </p>
+
+        <canvas id="returnChart"></canvas>
+
+    </div>
+
+</div>
+            </div>
+
+
+            <!-- ALLOCATION TABLE -->
+
+            <div style="overflow-x:auto; margin-top:30px;">
+
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <thead>
+
+                        <tr>
+
+                            <th style="padding:12px; text-align:left;">
+                                Asset
+                            </th>
+
+                            <th style="padding:12px; text-align:right;">
+                                Amount
+                            </th>
+
+                            <th style="padding:12px; text-align:right;">
+                                Allocation
+                            </th>
+
+                            <th style="padding:12px; text-align:right;">
+                                Expected Return
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+
+                        {% if large_cap > 0 %}
+
+                        <tr>
+
+                            <td style="padding:12px;">
+                                Large Cap
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                ₹ {{ "{:,.2f}".format(large_cap) }}
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(large_cap_weight) }}%
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(large_cap_return) }}%
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        {% if flexi_cap > 0 %}
+
+                        <tr>
+
+                            <td style="padding:12px;">
+                                Flexi Cap
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                ₹ {{ "{:,.2f}".format(flexi_cap) }}
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(flexi_cap_weight) }}%
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(flexi_cap_return) }}%
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        {% if mid_cap > 0 %}
+
+                        <tr>
+
+                            <td style="padding:12px;">
+                                Mid Cap
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                ₹ {{ "{:,.2f}".format(mid_cap) }}
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(mid_cap_weight) }}%
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(mid_cap_return) }}%
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        {% if small_cap > 0 %}
+
+                        <tr>
+
+                            <td style="padding:12px;">
+                                Small Cap
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                ₹ {{ "{:,.2f}".format(small_cap) }}
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(small_cap_weight) }}%
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(small_cap_return) }}%
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        {% if gold > 0 %}
+
+                        <tr>
+
+                            <td style="padding:12px;">
+                                Gold
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                ₹ {{ "{:,.2f}".format(gold) }}
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(gold_weight) }}%
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(gold_return) }}%
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        {% if debt > 0 %}
+
+                        <tr>
+
+                            <td style="padding:12px;">
+                                Debt / Fixed Income
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                ₹ {{ "{:,.2f}".format(debt) }}
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(debt_weight) }}%
+                            </td>
+
+                            <td style="padding:12px; text-align:right;">
+                                {{ "{:.2f}".format(debt_return) }}%
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EXPLANATION -->
+
+            <div style="margin-top:30px;">
+
+                <h3>
+                    Portfolio Interpretation
+                </h3>
+
+                <p>
+                    Allocation shows how your total investment
+                    is distributed across different asset categories.
+                </p>
+
+                <p>
+                    Expected portfolio return is calculated using
+                    the weighted average of the expected returns
+                    entered for each asset.
+                </p>
+
+                <p>
+                    Diversification can reduce concentration risk,
+                    but it cannot eliminate investment risk.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>
+            Pandey Money Guide
+        </h3>
+
+        <p>
+            Personal finance and investment analysis platform.
+        </p>
+
+        <p class="disclaimer">
+
+            This tool is for educational and analytical purposes only.
+            Expected returns are assumptions and are not guaranteed.
+
+        </p>
+
+    </footer>
+<script>
+
+    // =========================================
+    // PORTFOLIO ALLOCATION CHART
+    // =========================================
+
+    const allocationChart = document.getElementById(
+        "allocationChart"
+    );
+
+    new Chart(allocationChart, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Large Cap",
+                "Flexi Cap",
+                "Mid Cap",
+                "Small Cap",
+                "Gold",
+                "Debt"
+            ],
+
+            datasets: [{
+
+                label: "Portfolio Allocation",
+
+                data: [
+
+                    {{ large_cap_weight|default(0) }},
+                    {{ flexi_cap_weight|default(0) }},
+                    {{ mid_cap_weight|default(0) }},
+                    {{ small_cap_weight|default(0) }},
+                    {{ gold_weight|default(0) }},
+                    {{ debt_weight|default(0) }}
+
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // =========================================
+    // EXPECTED RETURN CHART
+    // =========================================
+
+    const returnChart = document.getElementById(
+        "returnChart"
+    );
+
+    new Chart(returnChart, {
+
+        type: "bar",
+
+        data: {
+
+            labels: [
+                "Large Cap",
+                "Flexi Cap",
+                "Mid Cap",
+                "Small Cap",
+                "Gold",
+                "Debt"
+            ],
+
+            datasets: [{
+
+                label: "Expected Return (%)",
+
+                data: [
+
+                    {{ large_cap_return|default(0) }},
+                    {{ flexi_cap_return|default(0) }},
+                    {{ mid_cap_return|default(0) }},
+                    {{ small_cap_return|default(0) }},
+                    {{ gold_return|default(0) }},
+                    {{ debt_return|default(0) }}
+
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    title: {
+
+                        display: true,
+
+                        text: "Expected Return (%)"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>

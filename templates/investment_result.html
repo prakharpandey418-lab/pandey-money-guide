@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Investment Plan | Pandey Money Guide</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Pandey Money Guide
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/financial-health">
+            Financial Health
+        </a>
+
+        <a href="/investment-planner">
+            Investment Planner
+        </a>
+
+        <a href="/npv">
+            Calculators
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="section">
+
+
+    <div class="section-heading">
+
+        <p class="eyebrow">
+            YOUR INVESTMENT STRATEGY
+        </p>
+
+        <h2>
+            Indicative Investment Allocation
+        </h2>
+
+        <p>
+            Based on your selected investment amount,
+            time horizon and risk profile.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="result-grid">
+
+
+        <div class="result-card">
+
+            <p class="result-label">
+                MONTHLY INVESTMENT
+            </p>
+
+            <h3>
+                ₹{{ "{:,.0f}".format(monthly_investment) }}
+            </h3>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <p class="result-label">
+                INVESTMENT PERIOD
+            </p>
+
+            <h3>
+                {{ years }} Years
+            </h3>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <p class="result-label">
+                RISK PROFILE
+            </p>
+
+            <h3>
+                {{ risk|title }}
+            </h3>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <p class="result-label">
+                ASSUMED RETURN
+            </p>
+
+            <h3>
+                {{ return_rate }}%
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <!-- ASSET ALLOCATION -->
+
+    <div class="summary-section">
+
+        <p class="eyebrow">
+            MONTHLY ALLOCATION
+        </p>
+
+        <h2>
+            Where Could Your Money Go?
+        </h2>
+
+
+        <div class="summary-grid">
+
+
+            <div>
+
+                <span>
+                    Gold / Gold ETF
+                </span>
+
+                <strong>
+                    {{ gold_percent }}%
+                    —
+                    ₹{{ "{:,.0f}".format(gold_amount) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Large Cap
+                </span>
+
+                <strong>
+                    {{ large_cap_percent }}%
+                    —
+                    ₹{{ "{:,.0f}".format(large_cap_amount) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Flexi Cap
+                </span>
+
+                <strong>
+                    {{ flexi_cap_percent }}%
+                    —
+                    ₹{{ "{:,.0f}".format(flexi_cap_amount) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Small Cap
+                </span>
+
+                <strong>
+                    {{ small_cap_percent }}%
+                    —
+                    ₹{{ "{:,.0f}".format(small_cap_amount) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Debt
+                </span>
+
+                <strong>
+                    {{ debt_percent }}%
+                    —
+                    ₹{{ "{:,.0f}".format(debt_amount) }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- WEALTH PROJECTION -->
+
+    <div class="investment-opportunity">
+
+        <div>
+
+            <p class="eyebrow">
+                ESTIMATED FUTURE VALUE
+            </p>
+
+            <h2>
+                ₹{{ "{:,.0f}".format(future_value) }}
+            </h2>
+
+            <p>
+                Based on the selected monthly investment,
+                time period and assumed annual return.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- INVESTED VS PROFIT -->
+
+    <div class="result-grid">
+
+
+        <div class="result-card">
+
+            <p class="result-label">
+                TOTAL INVESTED
+            </p>
+
+            <h3>
+                ₹{{ "{:,.0f}".format(total_invested) }}
+            </h3>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <p class="result-label">
+                ESTIMATED PROFIT
+            </p>
+
+            <h3>
+                ₹{{ "{:,.0f}".format(estimated_profit) }}
+            </h3>
+
+        </div>
+
+
+    </div>
+
+
+    <br><br>
+
+
+    <div class="result-actions">
+
+        <a href="/investment-planner"
+           class="secondary-button">
+
+            Change Plan
+
+        </a>
+
+        <a href="/"
+           class="primary-button">
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+
+</section>
+
+
+<footer>
+
+    <h3>
+        Pandey Money Guide
+    </h3>
+
+    <p>
+        Personal finance and investment analysis platform.
+    </p>
+
+    <p class="disclaimer">
+
+        This is an educational projection, not a guarantee
+        of investment returns or personalized financial advice.
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

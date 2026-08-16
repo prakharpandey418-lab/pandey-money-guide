@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Financial Analysis | Pandey Money Guide</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Pandey Money Guide
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/financial-health">
+            Financial Health
+        </a>
+
+        <a href="/npv">
+            Calculators
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- FINANCIAL ANALYSIS -->
+
+<section class="section">
+
+
+    <div class="section-heading">
+
+        <p class="eyebrow">
+            FINANCIAL ANALYSIS REPORT
+        </p>
+
+        <h2>
+            Your Financial Health
+        </h2>
+
+        <p>
+            Here's an analysis of your financial position
+            based on the information you provided.
+        </p>
+
+    </div>
+
+
+    <!-- FINANCIAL HEALTH SCORE -->
+
+    <div class="score-card">
+
+        <div>
+
+            <p class="eyebrow">
+                FINANCIAL HEALTH SCORE
+            </p>
+
+            <div class="score-number">
+
+                {{ score }}
+
+                <span>
+                    / 100
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="health-status">
+
+            {{ health_status }}
+
+        </div>
+
+    </div>
+
+
+    <!-- KEY FINANCIAL METRICS -->
+
+    <div class="result-grid">
+
+
+        <!-- MONTHLY SURPLUS -->
+
+        <div class="result-card">
+
+            <p class="result-label">
+                MONTHLY SURPLUS
+            </p>
+
+            <h3>
+                ₹{{ "{:,.0f}".format(monthly_surplus) }}
+            </h3>
+
+            <p>
+                Money remaining after your monthly
+                expenses and EMI.
+            </p>
+
+        </div>
+
+
+        <!-- SAVINGS RATE -->
+
+        <div class="result-card">
+
+            <p class="result-label">
+                SAVINGS RATE
+            </p>
+
+            <h3>
+                {{ "{:.1f}".format(savings_rate) }}%
+            </h3>
+
+            <p>
+                Percentage of your income available
+                after monthly expenses and EMI.
+            </p>
+
+        </div>
+
+
+        <!-- DEBT RATIO -->
+
+        <div class="result-card">
+
+            <p class="result-label">
+                DEBT BURDEN
+            </p>
+
+            <h3>
+                {{ "{:.1f}".format(debt_ratio) }}%
+            </h3>
+
+            <p>
+                Your monthly EMI as a percentage
+                of your monthly income.
+            </p>
+
+        </div>
+
+
+        <!-- EMERGENCY FUND -->
+
+        <div class="result-card">
+
+            <p class="result-label">
+                EMERGENCY COVERAGE
+            </p>
+
+            <h3>
+
+                {{ "{:.1f}".format(emergency_months) }}
+
+                months
+
+            </h3>
+
+            <p>
+                Approximate number of months your
+                emergency fund can cover your outflows.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- INVESTMENT CAPACITY -->
+
+    <div class="investment-opportunity">
+
+        <div>
+
+            <p class="eyebrow">
+                ESTIMATED INVESTMENT CAPACITY
+            </p>
+
+            <h2>
+                ₹{{ "{:,.0f}".format(suggested_investment) }}
+            </h2>
+
+            <p>
+                Indicative monthly amount that could
+                potentially be allocated toward investments.
+            </p>
+
+        </div>
+
+
+        <a href="/investment-planner"
+           class="primary-button">
+
+            Build Investment Plan
+
+        </a>
+
+    </div>
+
+
+    <!-- FINANCIAL SNAPSHOT -->
+
+    <div class="summary-section">
+
+        <p class="eyebrow">
+            YOUR FINANCIAL DATA
+        </p>
+
+        <h2>
+            Financial Snapshot
+        </h2>
+
+
+        <div class="summary-grid">
+
+
+            <div>
+
+                <span>
+                    Monthly Income
+                </span>
+
+                <strong>
+                    ₹{{ "{:,.0f}".format(income) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Monthly Expenses
+                </span>
+
+                <strong>
+                    ₹{{ "{:,.0f}".format(expenses) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Monthly EMI
+                </span>
+
+                <strong>
+                    ₹{{ "{:,.0f}".format(emi) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Current Savings
+                </span>
+
+                <strong>
+                    ₹{{ "{:,.0f}".format(savings) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Emergency Fund
+                </span>
+
+                <strong>
+                    ₹{{ "{:,.0f}".format(emergency_fund) }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Existing Monthly Investments
+                </span>
+
+                <strong>
+                    ₹{{ "{:,.0f}".format(investments) }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- RECOMMENDATION -->
+
+    <div class="investment-opportunity">
+
+        <div>
+
+            <p class="eyebrow">
+                NEXT STEP
+            </p>
+
+            <h2>
+                Build Your Investment Strategy
+            </h2>
+
+            <p>
+                Use your financial position and monthly
+                investment capacity to create a diversified
+                investment plan.
+            </p>
+
+        </div>
+
+        <a href="/investment-planner"
+           class="primary-button">
+
+            Investment Planner
+
+        </a>
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="result-actions">
+
+        <a href="/financial-health"
+           class="secondary-button">
+
+            Recalculate
+
+        </a>
+
+        <a href="/"
+           class="primary-button">
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        Pandey Money Guide
+    </h3>
+
+    <p>
+        Personal finance and investment analysis platform.
+    </p>
+
+    <p class="disclaimer">
+
+        This analysis is for educational and informational
+        purposes only. It does not constitute personalized
+        financial advice. Investment returns are not guaranteed.
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

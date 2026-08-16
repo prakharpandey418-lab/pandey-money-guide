@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Mutual Fund Recommendation | Pandey Money Guide</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Pandey Money Guide
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/financial-health">
+            Financial Health
+        </a>
+
+        <a href="/investment-planner">
+            Investment Planner
+        </a>
+
+        <a href="/npv">
+            Calculators
+        </a>
+
+        <a href="/analysis">
+            Analysis
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">
+            MUTUAL FUND RECOMMENDATION ENGINE
+        </p>
+
+        <h1>
+            Find Funds That Match You
+        </h1>
+
+        <p>
+            Tell us about your investment amount,
+            financial goal, investment horizon and
+            risk appetite. Pandey Money Guide will
+            create an educational mutual fund shortlist
+            based on your profile.
+        </p>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <div class="calculator-card">
+
+        <form method="POST"
+              action="/mutual-fund-recommendation">
+
+
+            <!-- MONTHLY INCOME -->
+
+            <div class="form-group">
+
+                <label>
+                    Monthly Income (₹)
+                </label>
+
+                <input
+                    type="number"
+                    name="income"
+                    placeholder="50000"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MONTHLY EXPENSES -->
+
+            <div class="form-group">
+
+                <label>
+                    Monthly Expenses (₹)
+                </label>
+
+                <input
+                    type="number"
+                    name="expenses"
+                    placeholder="30000"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MONTHLY INVESTMENT -->
+
+            <div class="form-group">
+
+                <label>
+                    Amount Available for Monthly Investment / SIP (₹)
+                </label>
+
+                <input
+                    type="number"
+                    name="monthly_investment"
+                    placeholder="10000"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- INVESTMENT HORIZON -->
+
+            <div class="form-group">
+
+                <label>
+                    Investment Horizon
+                </label>
+
+                <select name="horizon" required>
+
+                    <option value="">
+                        Select Investment Horizon
+                    </option>
+
+                    <option value="1">
+                        1 Year
+                    </option>
+
+                    <option value="3">
+                        3 Years
+                    </option>
+
+                    <option value="5">
+                        5 Years
+                    </option>
+
+                    <option value="10">
+                        10 Years
+                    </option>
+
+                    <option value="15">
+                        15+ Years
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- RISK -->
+
+            <div class="form-group">
+
+                <label>
+                    Risk Appetite
+                </label>
+
+                <select name="risk" required>
+
+                    <option value="">
+                        Select Risk Appetite
+                    </option>
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                    <option value="moderate">
+                        Moderate
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- GOAL -->
+
+            <div class="form-group">
+
+                <label>
+                    Investment Goal
+                </label>
+
+                <select name="goal" required>
+
+                    <option value="">
+                        Select Your Goal
+                    </option>
+
+                    <option value="wealth">
+                        Long-Term Wealth Creation
+                    </option>
+
+                    <option value="retirement">
+                        Retirement Planning
+                    </option>
+
+                    <option value="house">
+                        House / Property
+                    </option>
+
+                    <option value="education">
+                        Education
+                    </option>
+
+                    <option value="other">
+                        Other Financial Goal
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DIRECT / REGULAR -->
+
+            <div class="form-group">
+
+                <label>
+                    Investment Preference
+                </label>
+
+                <select name="plan_type" required>
+
+                    <option value="">
+                        Select Plan Preference
+                    </option>
+
+                    <option value="direct">
+                        Direct Plan
+                    </option>
+
+                    <option value="regular">
+                        Regular Plan
+                    </option>
+
+                    <option value="both">
+                        Show Both
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                Get My Mutual Fund Suggestions
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- RESULT SECTION -->
+
+{% if recommendations is defined %}
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">
+            YOUR PERSONALIZED SCREENING
+        </p>
+
+        <h2>
+            Recommended Investment Structure
+        </h2>
+
+        <p>
+            These results are based on the information
+            you entered and are intended for educational
+            screening and comparison.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="analysis-grid">
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Monthly Investment
+            </h3>
+
+            <h2>
+                ₹ {{ "{:,.0f}".format(monthly_investment) }}
+            </h2>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Investment Horizon
+            </h3>
+
+            <h2>
+                {{ horizon }} Years
+            </h2>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Risk Profile
+            </h3>
+
+            <h2>
+                {{ risk|title }}
+            </h2>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <h3>
+                Suggested Strategy
+            </h3>
+
+            <h2>
+                {{ strategy }}
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ALLOCATION -->
+
+    <div class="calculator-card"
+         style="margin-top:30px;">
+
+        <h2>
+            Suggested SIP Allocation
+        </h2>
+
+        <p>
+            The allocation below is an educational
+            model based on your selected risk profile
+            and investment horizon.
+        </p>
+
+
+        <table style="width:100%;
+                      border-collapse:collapse;
+                      margin-top:20px;">
+
+            <thead>
+
+                <tr>
+
+                    <th style="padding:12px;
+                               text-align:left;">
+                        Category
+                    </th>
+
+                    <th style="padding:12px;
+                               text-align:right;">
+                        Allocation
+                    </th>
+
+                    <th style="padding:12px;
+                               text-align:right;">
+                        Monthly SIP
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in recommendations %}
+
+                <tr>
+
+                    <td style="padding:12px;">
+                        {{ item.category }}
+                    </td>
+
+                    <td style="padding:12px;
+                               text-align:right;">
+                        {{ item.allocation }}%
+                    </td>
+
+                    <td style="padding:12px;
+                               text-align:right;">
+                        ₹ {{ "{:,.0f}".format(item.amount) }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- FUND SHORTLIST -->
+
+    <div class="calculator-card"
+         style="margin-top:30px;">
+
+        <h2>
+            Fund Shortlist
+        </h2>
+
+        <p>
+
+            In the next stage, this section will be
+            connected to current mutual-fund data and
+            will rank funds using return, volatility,
+            Sharpe ratio, beta, expense ratio and
+            other relevant metrics.
+
+        </p>
+
+
+        <div class="analysis-grid"
+             style="margin-top:20px;">
+
+            <div class="analysis-card">
+
+                <h3>
+                    Historical Return
+                </h3>
+
+                <p>
+                    1Y, 3Y, 5Y and 10Y performance where
+                    sufficient history is available.
+                </p>
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>
+                    Risk
+                </h3>
+
+                <p>
+                    Riskometer, volatility and
+                    downside-risk measures.
+                </p>
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>
+                    Sharpe Ratio
+                </h3>
+
+                <p>
+                    Measures return relative to
+                    the risk taken.
+                </p>
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>
+                    Beta
+                </h3>
+
+                <p>
+                    Shows sensitivity to movements
+                    in the relevant market benchmark.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+{% endif %}
+
+
+<!-- DISCLAIMER -->
+
+<section class="section">
+
+    <div class="calculator-card">
+
+        <h3>
+            Important Information
+        </h3>
+
+        <p>
+
+            Mutual fund investments are subject to market
+            risks. Historical returns do not guarantee
+            future performance.
+
+        </p>
+
+        <p>
+
+            The suggestions generated by this tool are for
+            educational and analytical purposes and should
+            not be treated as guaranteed-return or
+            personalized investment advice.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        Pandey Money Guide
+    </h3>
+
+    <p>
+        Personal finance and investment analysis platform.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
